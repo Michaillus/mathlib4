@@ -170,8 +170,21 @@ lemma H1isPathConnected : IsPathConnected H1 := by
     simp
 
 
+-- Proving equivalence of two definitions of Hawaiian Earring
+
+def H1HomeomorphH2 : H1 ≃ₜ H2 where
+  toFun x := sorry
+  invFun y := sorry
+  left_inv := sorry
+  right_inv := sorry
+  continuous_toFun := sorry
+  continuous_invFun := sorry
+
+
 -- Proving that fundamental group of H1 contains Z as a subgroup
 
 def FundamentalGroupIso (x : ℂ) (r : ℝ) (p : (sphere x r)) : FundamentalGroup (sphere x r) p ≃* Multiplicative ℤ :=
   -- use AddCircle.windingNumberIso
   sorry
+
+

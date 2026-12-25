@@ -137,29 +137,9 @@ lemma H1isCompact : CompactSpace H1 := by
   rw [← isCompact_iff_compactSpace]
   exact isCompact_of_isClosed_isBounded H1isClosed H1isBounded
 
--- Generalize IsPathConnected.union to infinite number of sets. Then this follows directly.
-
-lemma IsPathConnected.iUnion {ι α : Type*} [hι : Nonempty ι] [TopologicalSpace α] (f : ι → Set α)
-    (hpc : ∀ i, IsPathConnected (f i)) (hne : Nonempty (⋂ i, f i)) :
-    IsPathConnected (⋃ i, f i) := by
-  obtain ⟨x, hx⟩ := hne
-  use x
-  constructor
-  · rw [Set.mem_iUnion]
-    obtain ⟨i⟩ := hι
-    use i
-    rw [Set.mem_iInter] at hx
-    exact hx i
-  · intro y hy
-    rw [Set.mem_iUnion] at hy
-    obtain ⟨i, hi⟩ := hy
-    refine JoinedIn.mono ?_ (subset_iUnion f i)
-    rw [Set.mem_iInter] at hx
-    refine (hpc i).joinedIn x (hx i) y hi
-
 -- H1 is PathConnected
 lemma H1isPathConnected : IsPathConnected H1 := by
-  apply IsPathConnected.iUnion
+  apply isPathConnected_iUnion
   · intro i
     apply isPathConnected_sphere
     <;> simp [r]
